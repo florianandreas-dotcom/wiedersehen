@@ -1,0 +1,57 @@
+// =====================================================================
+// HIER befüllst du den Kalender. Das ist die einzige Datei, die du ändern musst.
+// Bilder/Audio/Video kommen in den Ordner assets/ und werden hier verlinkt.
+// =====================================================================
+const CONFIG = {
+  start: "2026-12-25",                  // Tag vom Türli 1
+  anzahl: 29,                           // 25.12. bis 22.1. = 29 Türli
+  zeitzone: "Australia/Perth",          // Türli öffne um 00:00 Perth-Zeit (17:00 Schwiizer Ziit am Vortag)
+  titel: "Bis mir eus wiederseh",
+  untertitel: "Jede Tag es Türli bis zum 22. Januar",
+  gruss: "Liebi Almira,\n[VORSCHLAG, BITTE ERSETZE] De Adventskalender isch fertig, aber s Warte no nöd ganz. Drum gits ab hüt jede Tag es neus Türli, bis mir eus am 22. Januar endlich wiederseh ♥",
+  signatur: "Din Flo",
+  heldFoto: "assets/photos/hero.jpg",   // optional; fehlt die Datei, wird nüt azeigt
+  countdown: {
+    mehr: "Täg bis mir eus wiederseh",
+    eins: "Tag bis mir eus wiederseh",
+    da: "Hüt isch es so wiit"
+  }
+};
+
+// Verfügbari Bausteine (gliich wie im Adventskalender, beliebig kombinierbar):
+//  {typ:"text",      text:"..."}
+//  {typ:"brief",     text:"...", signatur:"optional" oder false}
+//  {typ:"foto",      src:"assets/photos/x.jpg", text:"Bildunterschrift", drehung:-2, verdeckt:true (erst nach Antippe sichtbar)}
+//  {typ:"galerie",   fotos:[{src:"...", text:"..."}, ...]}
+//  {typ:"video",     src:"assets/videos/x.mp4", poster:"optional.jpg"}
+//  {typ:"audio",     src:"assets/audio/x.m4a", text:"Beschriftig"}
+//  {typ:"memo",      src:"assets/audio/x.m4a", text:"...", knopf:"Memo abspiele", abschluss:"..."}
+//  {typ:"anruf",     src:"assets/audio/x.m4a", name:"Flo", sub:"mobile", knopf:"Annehmen", ablehnen:"Ablehnen", text:"...", abschluss:"..."}
+//  {typ:"schallplatte", src:"assets/audio/x.m4a", etikett:"Titel · Untertitel", knopf:"Abspile", pause:"Pause", schluss:"..."}
+//  {typ:"gutschein", titel:"...", text:"...", hinweis:"optional", abschluss:"optional"}
+//  {typ:"raetsel",   frage:"...", antworten:["lösig1","lösig2"], tipp:"...", loesung:"Text bi richtiger Antwort"}
+//  {typ:"aufgabe",   text:"...", schritte:["...","..."], fertig:"Text, wenn alles erledigt"}
+//  {typ:"aufdecken", knopf:"Klick mich", text:"Versteckti Überraschig"}
+//  {typ:"liebesliste", punkte:[{titel:"...", text:"..."}, ...]}
+//  {typ:"quiz",      intro:"...", fragen:[{frage:"...", antworten:["A","B","C"], richtig:0, feedback:"..."}], fertig:"..."}
+//  {typ:"zeitstrahl", intro:"...", momente:[{src:"assets/photos/x.jpg", datum:"15. März", titel:"Ort", text:"..."}]}
+//  {typ:"memory",    intro:"...", zaehler:"Züg", schluss:"...", paare:[{src:"assets/photos/x.jpg", name:"...", ort:"...", datum:"..."}]}
+//  {typ:"daneglas",  intro:"...", knopf:"Zettel ziehe", zaehler:"zoge", ende:"...", zettel:["Satz 1","Satz 2"]}
+//  {typ:"duoder",    intro:"...", namen:["Flo","Almira"], fragen:[{frage:"...", antwort:"Flo"}], ...}
+//  {typ:"code",      titel:"...", hinweis:"...", frage:"...", richtig:"...", antworten:["...","..."], falsch:"...", ok:"..."}  (sperrt de Rest vom Türli bis zur richtige Antwort)
+//  (Türli-Option reset:true = Türli startet bi jedem Öffne vo vorne)
+//  (Türli-Option look:"geheim" / "uwelt" / "comic" = andere Look)
+//
+// Testmodus: hinter d Adresse ?test=2027-01-05 schriibe, dänn tuet d Siite so, als wärs dä Tag.
+//
+// Türli 1 = 25.12., Türli 8 = 1.1., Türli 29 = 22.1. (de Tag vom Wiederseh)
+
+const TUERCHEN = {
+  // ---- BIISPIEL: ersetze oder lösche ----
+  1: { titel: "Es neus Kapitel", inhalt: [
+      { typ: "brief", text: "[VORSCHLAG, BITTE ERSETZE]\n\nLiebi Almira,\n\nde Dezember isch fascht dure, aber 28 Täg müemer no warte. Drum gits ab hüt jede Tag es neus Türli. Und s letschte gaht genau a dem Tag uf, wo mir eus wiederseh." } ] },
+
+  // 2: { titel: "...", inhalt: [ ... ] },
+  // ...
+  // 29: { titel: "Hüt isch es so wiit", inhalt: [ ... ] },
+};

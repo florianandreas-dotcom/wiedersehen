@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bis mir eus wiederseh</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1 id="titel"></h1>
+    <p class="sub" id="untertitel"></p>
+    <img id="heldFoto" class="held" alt="">
+    <p class="gruss" id="gruss"></p>
+  </header>
+  <section class="countdown" id="countdown" aria-live="polite">
+    <div class="cd-zahl"><span id="cdZahl"></span></div>
+    <p class="cd-text" id="cdText"></p>
+    <div class="cd-weg" aria-hidden="true"><span class="cd-a">♥</span><span class="cd-b">♥</span></div>
+  </section>
+  <section class="grid" id="grid" aria-label="Türli bis zum Wiedersehe"></section>
+  <footer class="signatur" id="signatur"></footer>
+</main>
+<div class="overlay" id="overlay" hidden>
+  <article class="paper" role="dialog" aria-modal="true" aria-labelledby="mTitel">
+    <button class="close" id="close" aria-label="Zuemache">&times;</button>
+    <p class="mDatum" id="mDatum"></p>
+    <h2 id="mTitel"></h2>
+    <div id="mBody"></div>
+  </article>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="content.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
