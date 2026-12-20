@@ -787,3 +787,47 @@ h1{color:#4a3420}
 .sig{color:var(--green2)}
 .toast{background:#4a3420;color:#fff3c9}
 .testbanner{background:var(--leaf)}
+
+
+/* =====================================================================
+   Wandkalender-Look: Monatsblätter, Countdown-Zahlen, Tage wegstreichen
+   ===================================================================== */
+.kal{display:grid;grid-template-columns:1fr;gap:28px;margin-top:2rem}
+@media(min-width:720px){.kal{grid-template-columns:1fr 1fr;gap:20px}}
+.blatt{position:relative;background:#fffdf6;border-radius:6px;padding:26px 12px 14px;box-shadow:0 1px 0 #e8dcc0,0 10px 24px rgba(74,52,32,.14);border-top:14px solid var(--gold)}
+.ringe{position:absolute;left:12%;right:12%;top:-22px;height:18px;background:radial-gradient(circle at 50% 70%,#8a7a66 0 3px,transparent 3.5px) 0 0/32px 18px repeat-x;pointer-events:none}
+.ringe::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0 13px,#b9ab95 13px 19px,transparent 19px) 0 0/32px 12px repeat-x;border-radius:3px}
+.monat{margin:0 0 .6rem;text-align:center;font-family:var(--hand);font-weight:400;font-size:2.2rem;color:var(--green);line-height:1.1}
+.monat span{font-family:var(--serif);font-size:1rem;color:var(--leaf);letter-spacing:.08em}
+.wt,.tage{display:grid;grid-template-columns:repeat(7,1fr)}
+.wt span{text-align:center;font-size:.72rem;letter-spacing:.06em;color:var(--leaf);padding-bottom:4px;border-bottom:1px solid #eadfc6}
+.wt span:nth-child(7){color:#c2412d}
+.tag{position:relative;aspect-ratio:1/1.08;border-right:1px solid #f0e6d0;border-bottom:1px solid #f0e6d0;min-width:0}
+.tage .tag:nth-child(7n){border-right:0}
+.tag.aus .dnum{position:absolute;top:4px;left:5px;font-size:.72rem;color:#cbbfa8}
+/* aktive Tage (Türli) – alte Türli-Optik neutralisieren */
+.kal .door{display:block;width:100%;padding:0;margin:0;border:0;border-right:1px solid #f0e6d0;border-bottom:1px solid #f0e6d0;border-radius:0;background:#fffbe9;box-shadow:none;perspective:none;font:inherit;cursor:pointer;aspect-ratio:1/1.08;grid-column:auto;min-height:0;-webkit-tap-highlight-color:transparent}
+.kal .door::before{content:none}
+.kal .door .dnum{position:absolute;top:4px;left:5px;font-size:.72rem;color:#8a6a3c}
+.kal .door .cnum{position:absolute;inset:0;display:grid;place-items:center;padding-top:8px;font-family:var(--hand);font-size:clamp(1.25rem,6vw,1.9rem);color:var(--green);line-height:1}
+.kal .door.locked .cnum{color:#b8a98f}
+.kal .door.locked{background:#fffdf6}
+.kal .door.locked .num::after{content:none}
+.kal .door.ready{background:#fff1b8}
+.kal .door.ready .cnum{color:#7a4f10}
+.kal .door.ready .face{animation:none}
+.kal .door.ready{animation:tagPuls 2.6s ease-in-out infinite}
+@keyframes tagPuls{50%{background:#ffe27a}}
+.kal .door.today::after{content:"";position:absolute;inset:3px;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cellipse cx='50' cy='52' rx='44' ry='40' fill='none' stroke='%23c98a12' stroke-width='4' transform='rotate%28-6 50 50%29'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+.kal .door.finale{background:#fff3c9}
+.kal .door.finale .cnum{font-size:0}
+.kal .door.finale .cnum::before{content:"";width:62%;aspect-ratio:1;background:var(--sun) center/contain no-repeat}
+.kal .door.finale.locked .cnum::before{opacity:.55;filter:saturate(.6)}
+/* Wegstreichen */
+.kal .door .strich{position:absolute;inset:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23c2412d' stroke-width='7' stroke-linecap='round' opacity='.85'%3E%3Cpath d='M14 16 C35 38 62 66 88 86'/%3E%3Cpath d='M86 14 C64 36 40 62 12 88'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;clip-path:inset(0 100% 0 0);pointer-events:none}
+.kal .door.seen .strich{clip-path:inset(0 0 0 0)}
+.kal .door.opening .strich{clip-path:inset(0 0 0 0);transition:clip-path .6s ease-out}
+.kal .door.seen,.kal .door.opening{background:#fffdf6;animation:none}
+.kal .door.seen .cnum,.kal .door.opening .cnum{color:#a89a82}
+.kal .door.shake{animation:shake .4s}
+.kal .door:focus-visible{outline:2px solid var(--leaf);outline-offset:-2px}

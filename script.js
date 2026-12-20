@@ -3,7 +3,7 @@ const T = {
   entdeckt: (n) => `${n} vo ${CONFIG.anzahl} Türli entdeckt`,
   gsperrt: (n) => `Nöd so ungeduldig, das Türli gaht am ${kurz(n)} uf.`,
   leer: "Da chunnt no es Gschänk …",
-  tuerli: (n) => `Türli ${n}`,
+  tuerli: (n) => `${kurz(n)}, no ${CONFIG.anzahl - n} Täg`,
   datum: (n) => { const d = tagVon(n); return `${d.getUTCDate()}. ${MONATE[d.getUTCMonth()]} ${d.getUTCFullYear()}`; },
   antwortHier: "Dini Antwort", pruefe: "Prüefe", tipp: "Tipp",
   falsch: "Fascht! Probier s nomal.", noTipp: "Kein Tipp vorhande."
@@ -662,17 +662,39 @@ function init() {
   $("#signatur").textContent = CONFIG.signatur;
   const h = $("#heldFoto");
   if (CONFIG.heldFoto) { h.src = CONFIG.heldFoto; h.onerror = () => h.remove(); } else h.remove();
+  // ---- Wandkalender: ein Blatt pro Monat, Montag zuerst ----
   const grid = $("#grid");
-  for (let n = 1; n <= CONFIG.anzahl; n++) {
-    const b = el("button", "door" + (n === CONFIG.anzahl ? " finale" : ""), `<span class="face"><span class="num">${n}</span><span class="dat">${kurz(n)}</span></span>`);
-    b.dataset.n = n;
-    b.setAttribute("aria-label", T.tuerli(n));
-    b.onclick = () => {
-      if (!frei(n)) { b.classList.add("shake"); setTimeout(() => b.classList.remove("shake"), 500); return toast(T.gsperrt(n)); }
-      if (seen.includes(n)) return show(n, b);
-      b.classList.add("opening"); setTimeout(() => show(n, b), 550);
-    };
-    grid.appendChild(b);
+  grid.classList.add("kal");
+  const ende = START + (CONFIG.anzahl - 1) * TAG;
+  const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+  let m0 = new Date(START); m0 = Date.UTC(m0.getUTCFullYear(), m0.getUTCMonth(), 1);
+  while (m0 <= ende) {
+    const md = new Date(m0), jahr = md.getUTCFullYear(), mon = md.getUTCMonth();
+    const tage = new Date(Date.UTC(jahr, mon + 1, 0)).getUTCDate();
+    const blatt = el("div", "blatt", `<div class="ringe" aria-hidden="true"></div><h3 class="monat">${MONATE[mon]} <span>${jahr}</span></h3><div class="wt">${WT.map((w) => `<span>${w}</span>`).join("")}</div>`);
+    const tg = el("div", "tage");
+    const leer = (new Date(m0).getUTCDay() + 6) % 7;
+    // nur Wochen zeigen, in denen ein Türli liegt
+    const zeigen = (d) => { const w = Math.floor((d - 1 + leer) / 7); for (let k = w * 7 - leer + 1; k <= w * 7 - leer + 7; k++) { const nn = Math.round((Date.UTC(jahr, mon, k) - START) / TAG) + 1; if (nn >= 1 && nn <= CONFIG.anzahl && k >= 1 && k <= tage) return true; } return false; };
+    if (zeigen(1)) for (let i = 0; i < leer; i++) tg.appendChild(el("span", "tag aus"));
+    for (let d = 1; d <= tage; d++) {
+      const t = Date.UTC(jahr, mon, d), n = Math.round((t - START) / TAG) + 1;
+      if (!zeigen(d)) continue;
+      if (n < 1 || n > CONFIG.anzahl) { tg.appendChild(el("span", "tag aus", `<span class="dnum">${d}</span>`)); continue; }
+      const rest = CONFIG.anzahl - n;
+      const b = el("button", "door tag" + (n === CONFIG.anzahl ? " finale" : ""), `<span class="dnum">${d}</span><span class="cnum">${rest > 0 ? rest : "♥"}</span><span class="strich" aria-hidden="true"></span>`);
+      b.dataset.n = n;
+      b.setAttribute("aria-label", T.tuerli(n));
+      b.onclick = () => {
+        if (!frei(n)) { b.classList.add("shake"); setTimeout(() => b.classList.remove("shake"), 500); return toast(T.gsperrt(n)); }
+        if (seen.includes(n)) return show(n, b);
+        b.classList.add("opening"); setTimeout(() => show(n, b), 700);
+      };
+      tg.appendChild(b);
+    }
+    blatt.appendChild(tg);
+    grid.appendChild(blatt);
+    m0 = Date.UTC(jahr, mon + 1, 1);
   }
   update();
   wiedersehen();
