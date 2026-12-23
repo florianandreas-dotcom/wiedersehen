@@ -26,6 +26,7 @@ function heute() {
 let H = heute();
 // ---- Türli n gehört zum Tag start + (n-1) ----
 const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "Auguscht", "September", "Oktober", "November", "Dezember"];
+const WTAG = ["Sunntig", "Mäntig", "Ziischtig", "Mittwuch", "Dunschtig", "Friitig", "Samschtig"];
 const START = (() => { const [y, m, d] = CONFIG.start.split("-").map(Number); return Date.UTC(y, m - 1, d); })();
 const TAG = 86400000;
 const tagVon = (n) => new Date(START + (n - 1) * TAG);
@@ -299,7 +300,11 @@ function renderQuizQuestion(w, b, step) {
 let cur = null, curN = 0, lastBtn = null;
 function show(n, btn) {
   cur = TUERCHEN[n] || { titel: T.tuerli(n), inhalt: [{ typ: "text", text: T.leer }] };
-  $("#mDatum").textContent = T.datum(n);
+  { // Abreisskalender-Kopf
+    const d = tagVon(n), rest = CONFIG.anzahl - n, so = d.getUTCDay() === 0;
+    const r = rest > 0 ? `${rest} ${rest === 1 ? CONFIG.countdown.eins : CONFIG.countdown.mehr}` : CONFIG.countdown.da;
+    $("#mDatum").innerHTML = `<span class="ab-wt">${WTAG[d.getUTCDay()]}</span><span class="ab-tag${so ? " ab-so" : ""}">${d.getUTCDate()}</span><span class="ab-mon">${MONATE[d.getUTCMonth()]} ${d.getUTCFullYear()}</span><span class="ab-rest">${esc(r)}</span>`;
+  }
   $("#mTitel").textContent = cur.titel || T.tuerli(n);
   $("#mBody").innerHTML = cur.inhalt.map((b, i) => `<section data-b="${i}"${b.typ === "code" ? ' class="code-sec"' : ""}>${(R[b.typ] || (() => H.test ? `<p class="missing">Unbekannte Baustein: ${esc(b.typ)}</p>` : ""))(b)}</section>`).join("");
   curN = n; lastBtn = btn;
@@ -827,3 +832,59 @@ function finAct(a, btn) {
     setTimeout(() => { const g = q(".fin-gifttext"); g.hidden = false; g.classList.add("zeig"); g.scrollIntoView({ behavior: "smooth", block: "center" }); }, 1100);
   }
 }
+
+
+// =====================================================================
+// Wiedersehe-Kalender: zusätzliche Bausteine
+// =====================================================================
+// {typ:"zoomraetsel", src, frage, richtig:"Ort", falsch:["...","..."], fokus:[x%, y%], stufen:[6,4,2.5,1.6,1], loesung, falschText, mehKnopf}
+const ZSTUFEN = [6, 4, 2.5, 1.6, 1];
+R.zoomraetsel = (b) => {
+  const st = b.stufen || ZSTUFEN, f = b.fokus || [50, 50];
+  return `<div class="zoom" data-stufe="0">${b.frage ? `<p class="zoom-frage">${nl(b.frage)}</p>` : ""}<div class="zoom-bild"><img src="${esc(b.src)}" alt="Fotorätsel" style="transform-origin:${f[0]}% ${f[1]}%;transform:scale(${st[0]})" ${miss}></div><div class="zoom-opts">${shuffle([b.richtig, ...(b.falsch || [])]).map((o) => `<button type="button" class="zoom-opt" data-z="rate" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><button type="button" class="zoom-meh" data-z="meh">${esc(b.mehKnopf || "Chli meh zeige")}</button><p class="zoom-fb" aria-live="polite"></p></div>`;
+};
+function zoomStufe(w, b, i) {
+  const st = b.stufen || ZSTUFEN, z = $(".zoom", w);
+  i = Math.min(i, st.length - 1); z.dataset.stufe = i;
+  $(".zoom-bild img", w).style.transform = `scale(${st[i]})`;
+  if (i === st.length - 1) $(".zoom-meh", w).hidden = true;
+}
+function zoomAct(w, b, t) {
+  const z = $(".zoom", w), fb = $(".zoom-fb", w), i = +z.dataset.stufe;
+  if (z.classList.contains("geloest")) return;
+  if (t.dataset.z === "meh") return zoomStufe(w, b, i + 1);
+  if (t.dataset.o === b.richtig) {
+    z.classList.add("geloest"); t.classList.add("richtig");
+    w.querySelectorAll(".zoom-opt").forEach((x) => { x.disabled = true; });
+    zoomStufe(w, b, 99);
+    fb.textContent = b.loesung || "Richtig!"; fb.className = "zoom-fb ok";
+  } else {
+    t.classList.add("falsch"); t.disabled = true;
+    fb.textContent = b.falschText || "Nöd ganz. Lueg nomal gnau."; fb.className = "zoom-fb no";
+    zoomStufe(w, b, i + 1);
+  }
+}
+
+// {typ:"sprachnachricht", src:"assets/audio/x.m4a", text:"optional, Zeile drunter", uhrzeit:"optional, z.B. 23:14"}
+R.sprachnachricht = (b) => {
+  const bars = Array.from({ length: 34 }, (_, i) => `<i style="height:${Math.round(22 + prnd(i, 7) * 78)}%"></i>`).join("");
+  return `<div class="sn"><div class="sn-blase"><div class="sn-av" aria-hidden="true">${esc(String(CONFIG.signatur || "F").replace(/^Din\s+/i, "").charAt(0))}<span class="sn-mic">🎙</span></div><button type="button" class="sn-play" data-z="sn" aria-label="Abspiele"></button><div class="sn-rechts"><div class="sn-welle">${bars}</div><div class="sn-meta"><span class="sn-zeit">0:00</span><span class="sn-uhr">${esc(b.uhrzeit || "")}</span></div></div><audio preload="metadata" src="${esc(b.src)}"></audio></div>${b.text ? `<p class="sn-text">${nl(b.text)}</p>` : ""}</div>`;
+};
+function snAct(w, t) {
+  const sn = t.closest(".sn"), au = $("audio", sn), bars = [...sn.querySelectorAll(".sn-welle i")], zeit = $(".sn-zeit", sn);
+  if (!au._an) {
+    au._an = true;
+    const malen = () => { const p = au.duration ? au.currentTime / au.duration : 0; bars.forEach((x, i) => x.classList.toggle("an", i < p * bars.length)); zeit.textContent = mmss(au.currentTime || 0); };
+    au.addEventListener("timeupdate", malen);
+    au.addEventListener("loadedmetadata", () => { if (!au.currentTime) zeit.textContent = mmss(au.duration); });
+    au.addEventListener("ended", () => { sn.classList.remove("spielt"); au.currentTime = 0; malen(); });
+    au.addEventListener("pause", () => sn.classList.remove("spielt"));
+    au.addEventListener("play", () => sn.classList.add("spielt"));
+  }
+  if (au.paused) { const pr = au.play(); if (pr && pr.catch) pr.catch(() => {}); } else au.pause();
+}
+$("#mBody").addEventListener("click", (e) => {
+  const t = e.target.closest("[data-z]"); if (!t) return;
+  const w = t.closest("[data-b]"), b = cur.inhalt[w.dataset.b];
+  if (t.dataset.z === "sn") snAct(w, t); else zoomAct(w, b, t);
+});

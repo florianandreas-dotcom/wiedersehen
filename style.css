@@ -842,3 +842,60 @@ h1{color:#4a3420}
 .tag.aus .cnum{color:#e2d8c4}
 .kal .door.finale::before{inset:8%;opacity:.3}
 .kal .door.finale .cnum{color:var(--green);font-weight:700}
+
+/* =====================================================================
+   Türli-Fenster: Abreisskalender, Ticket, Polaroid mit Klebi, Sprachnachricht, Zoom-Rätsel
+   ===================================================================== */
+/* Abreisskalender-Kopf */
+.paper{padding-top:0;overflow:hidden}
+.mDatum{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 -22px 1.1rem;padding:22px 12px 14px;background:#fffdf6;border-bottom:2px dashed #e3d1a6;font-style:normal;color:var(--green)}
+.mDatum::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:var(--gold)}
+.mDatum::after{content:"";position:absolute;left:0;right:0;top:9px;height:8px;background:radial-gradient(circle at 50% 0,var(--gold) 0 4px,transparent 4.5px) 0 0/20px 8px repeat-x}
+.ab-wt{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--leaf)}
+.ab-tag{font-family:var(--serif);font-size:4.4rem;font-weight:700;line-height:1;color:#4a3420;margin:.1rem 0}
+.ab-tag.ab-so{color:#c2412d}
+.ab-mon{font-size:1rem;letter-spacing:.06em;color:var(--green)}
+.ab-rest{margin-top:.45rem;padding:.15rem .7rem;border-radius:20px;background:#fff1b8;font-size:.82rem;color:#7a4f10}
+.close{top:16px;z-index:3}
+/* Gutschein als Ticket */
+#mBody section:has(.gutschein){filter:drop-shadow(0 6px 10px rgba(74,52,32,.18))}
+.gutschein{position:relative;padding:1.5rem 1.6rem 4.2rem;background:#fff6d4;border:0;outline:0;border-radius:12px;
+-webkit-mask:radial-gradient(circle 13px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;
+mask:radial-gradient(circle 13px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat}
+.gutschein h3{color:#b97a0c;letter-spacing:.04em;padding-bottom:.5rem;margin-bottom:.8rem;border-bottom:2px dashed #e6c46e}
+.gutschein em{display:block;margin-top:.4rem;font-style:normal;font-size:.82rem;letter-spacing:.04em;color:var(--leaf)}
+.gutschein::after{content:"";position:absolute;right:14px;bottom:10px;width:58px;height:58px;background:var(--sun) center/contain no-repeat;transform:rotate(-14deg);opacity:.9}
+.gutschein .gutschein-abschluss{margin-top:1rem}
+/* Polaroid mit Klebestreifen */
+.polaroid{margin-top:14px}
+.polaroid::before{content:"";position:absolute;top:-13px;left:50%;width:92px;height:26px;transform:translateX(-50%) rotate(-4deg);background:rgba(246,222,150,.78);box-shadow:0 1px 2px rgba(0,0,0,.12);z-index:2}
+.galerie .polaroid::before{width:56px;height:18px;top:-9px}
+/* Sprachnachricht */
+.sn{max-width:360px;margin:0 auto}
+.sn-blase{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px 8px 10px;background:#e7f6d5;border-radius:14px 14px 14px 4px;box-shadow:0 1px 1.5px rgba(0,0,0,.13)}
+.sn-av{position:relative;flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#f6c445;color:#4a3420;font:700 1.2rem/1 system-ui,sans-serif}
+.sn-mic{position:absolute;right:-4px;bottom:-3px;font-size:.85rem}
+.sn-play{flex:0 0 34px;height:34px;border:0;padding:0;background:none;cursor:pointer;position:relative}
+.sn-play::before{content:"";position:absolute;left:9px;top:6px;border-left:18px solid #5b6b52;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.sn.spielt .sn-play::before{left:8px;top:7px;width:6px;height:20px;border:0;background:#5b6b52;box-shadow:11px 0 0 #5b6b52}
+.sn-rechts{flex:1;min-width:0}
+.sn-welle{display:flex;align-items:center;gap:2px;height:28px}
+.sn-welle i{flex:1;min-width:2px;border-radius:2px;background:#a9b8a0}
+.sn-welle i.an{background:#3f8f6a}
+.sn-meta{display:flex;justify-content:space-between;margin-top:3px;font:.7rem/1 system-ui,sans-serif;color:#6f7d68}
+.sn-uhr:not(:empty)::after{content:" ✓✓";color:#4fb6ec}
+.sn audio{display:none}
+.sn-text{margin:.8rem 0 0;text-align:center;font-family:var(--hand);font-size:1.4rem;color:var(--green2)}
+/* Zoom-Rätsel */
+.zoom-frage{text-align:center;margin:0 0 .8rem}
+.zoom-bild{position:relative;aspect-ratio:3/4;max-height:62vh;margin:0 auto;overflow:hidden;border-radius:8px;border:6px solid #fff;box-shadow:0 5px 14px rgba(0,0,0,.2);background:#eee}
+.zoom-bild img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.zoom-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:1rem}
+.zoom-opt{min-height:48px;padding:.6rem;font:inherit;font-size:.98rem;color:var(--ink);background:#fff;border:1px solid var(--gold);border-radius:8px;cursor:pointer}
+.zoom-opt.falsch{opacity:.45;text-decoration:line-through;text-decoration-color:#c2412d}
+.zoom-opt.richtig{background:#e6efd6;border-color:var(--leaf);color:#3d5a1e;font-weight:700}
+.zoom-meh{display:block;margin:.7rem auto 0;padding:.4rem .9rem;font:inherit;font-size:.88rem;color:var(--leaf);background:none;border:0;text-decoration:underline;cursor:pointer}
+.zoom-meh[hidden]{display:none}
+.zoom-fb{min-height:1.4em;margin:.7rem 0 0;text-align:center}
+.zoom-fb.ok{font-family:var(--hand);font-size:1.7rem;color:var(--leaf)}
+.zoom-fb.no{color:#c2412d}

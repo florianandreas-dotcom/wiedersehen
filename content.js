@@ -56,6 +56,11 @@ const TUERCHEN = {
   3: { titel: "Zmorge im Bett", inhalt: [
       { typ: "gutschein", titel: "Guetschii", text: "Am erste Morge, wo mir wieder zäme verwached (usgschlafe und beidi freii hend), bring ich dir Zmorge is Bett. Mit \"Australie-Bialetti-Kaffi\".", hinweis: "", abschluss: "Gnüss din Tag hüt 😘" } ] },
 
+  4: { titel: "Wo isch das gsi?", inhalt: [
+      { typ: "zoomraetsel", src: "assets/photos/tuerli4.jpg", fokus: [63, 65],
+        richtig: "Muang Ngoy", falsch: ["Kuala Tahan", "Battambang", "Sukhothai"],
+        falschText: "Nöd ganz. Lueg nomal gnau.", loesung: "Richtig, Muang Ngoy! 🐓" } ] },
+
   5: { titel: "E langi Massage", inhalt: [
       { typ: "gutschein", titel: "Guetschii", text: "Ohni Ziitlimit. Nackt.", hinweis: "Ihlösbar, sobald mir eus wieder gsehnd." } ] },
 
