@@ -6,15 +6,16 @@ const CONFIG = {
   start: "2026-12-25",                  // Tag vom Türli 1
   anzahl: 29,                           // 25.12. bis 22.1. = 29 Türli
   zeitzone: "Australia/Perth",          // Türli öffne um 00:00 Perth-Zeit (17:00 Schwiizer Ziit am Vortag)
-  titel: "Bis mir eus wiederseh",
-  untertitel: "Jede Tag es Türli bis zum 22. Januar",
-  gruss: "Liebi Almira,\n[VORSCHLAG, BITTE ERSETZE] De Adventskalender isch fertig, aber s Warte no nöd ganz. Drum gits ab hüt jede Tag es neus Türli, bis mir eus am 22. Januar endlich wiederseh ♥",
+  titel: "Bis mir eus wiedergsehnd",
+  untertitel: "Jede Tag e neui Überraschig",
+  gruss: "Liebi Almira,\nDe Adventskalender isch fertig, aber s Warte no nöd ganz. Drum gits ab hüt jede Tag es neus Türli, bis mir eus wieder gsehnd. Willd nöd weisch ob no d Hütte rocksch gahts bis am 22. 😅",
   signatur: "Din Flo",
   heldFoto: "assets/photos/hero.jpg",   // optional; fehlt die Datei, wird nüt azeigt
+  gesperrt: "Nöd scho wieder so ungeduldig.",  // Hinweis bei einem gesperrten Tag
   countdown: {
-    mehr: "Täg bis mir eus wiederseh",
-    eins: "Tag bis mir eus wiederseh",
-    da: "Hüt isch es so wiit"
+    mehr: "Täg bis mir eus wiedergsehnd",
+    eins: "Tag bis mir eus wiedergsehnd",
+    da: "Hüt isch es so wiit ❤️"
   }
 };
 

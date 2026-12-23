@@ -831,3 +831,14 @@ h1{color:#4a3420}
 .kal .door.seen .cnum,.kal .door.opening .cnum{color:#a89a82}
 .kal .door.shake{animation:shake .4s}
 .kal .door:focus-visible{outline:2px solid var(--leaf);outline-offset:-2px}
+
+/* nur Datum, gross */
+.tag.aus .cnum{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hand);font-size:clamp(1.1rem,5vw,1.6rem);color:#d8ccb4;line-height:1}
+.kal .door.finale .cnum{font-size:clamp(1.25rem,6vw,1.9rem);padding-top:0;z-index:1}
+.kal .door.finale .cnum::before{content:none}
+.kal .door.finale::before{content:"";position:absolute;inset:12%;background:var(--sun) center/contain no-repeat;opacity:.45}
+.kal .door .cnum{padding-top:0}
+.kal .door.locked .cnum{color:#7a6a52}
+.tag.aus .cnum{color:#e2d8c4}
+.kal .door.finale::before{inset:8%;opacity:.3}
+.kal .door.finale .cnum{color:var(--green);font-weight:700}

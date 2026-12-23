@@ -1,7 +1,7 @@
 // ---- Texte der Oberfläche (Mundart, hier anpassbar) ----
 const T = {
   entdeckt: (n) => `${n} vo ${CONFIG.anzahl} Türli entdeckt`,
-  gsperrt: (n) => `Nöd so ungeduldig, das Türli gaht am ${kurz(n)} uf.`,
+  gsperrt: (n) => CONFIG.gesperrt || `Nöd so ungeduldig, das Türli gaht am ${kurz(n)} uf.`,
   leer: "Da chunnt no es Gschänk …",
   tuerli: (n) => `${kurz(n)}, no ${CONFIG.anzahl - n} Täg`,
   datum: (n) => { const d = tagVon(n); return `${d.getUTCDate()}. ${MONATE[d.getUTCMonth()]} ${d.getUTCFullYear()}`; },
@@ -680,9 +680,8 @@ function init() {
     for (let d = 1; d <= tage; d++) {
       const t = Date.UTC(jahr, mon, d), n = Math.round((t - START) / TAG) + 1;
       if (!zeigen(d)) continue;
-      if (n < 1 || n > CONFIG.anzahl) { tg.appendChild(el("span", "tag aus", `<span class="dnum">${d}</span>`)); continue; }
-      const rest = CONFIG.anzahl - n;
-      const b = el("button", "door tag" + (n === CONFIG.anzahl ? " finale" : ""), `<span class="dnum">${d}</span><span class="cnum">${rest > 0 ? rest : "♥"}</span><span class="strich" aria-hidden="true"></span>`);
+      if (n < 1 || n > CONFIG.anzahl) { tg.appendChild(el("span", "tag aus", `<span class="cnum">${d}</span>`)); continue; }
+      const b = el("button", "door tag" + (n === CONFIG.anzahl ? " finale" : ""), `<span class="cnum">${d}</span><span class="strich" aria-hidden="true"></span>`);
       b.dataset.n = n;
       b.setAttribute("aria-label", T.tuerli(n));
       b.onclick = () => {
