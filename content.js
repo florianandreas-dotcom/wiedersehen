@@ -49,8 +49,9 @@ const CONFIG = {
 
 const TUERCHEN = {
   // ---- BIISPIEL: ersetze oder lösche ----
-  1: { titel: "Es neus Kapitel", inhalt: [
-      { typ: "brief", text: "[VORSCHLAG, BITTE ERSETZE]\n\nLiebi Almira,\n\nde Dezember isch fascht dure, aber 28 Täg müemer no warte. Drum gits ab hüt jede Tag es neus Türli. Und s letschte gaht genau a dem Tag uf, wo mir eus wiederseh." } ] },
+  1: { titel: "Frohe Weihnachten", inhalt: [
+      { typ: "brief", text: "Hüt bechunsch es alts Kinderfoti vo mir und mine Gschwüsterti (2004). Sind daa im Oberengadin gsii. Mini Eltere hend gwüsst wie sie eus d Berge liebe lönd.\n\nFrohe Weihnachten 😘 Ich wirde hüt im Saal komplett zerstört, freuu mi druf!" },
+      { typ: "foto", src: "assets/photos/tuerli1.jpg", text: "Oberengadin, 2004" } ] },
 
   2: { titel: "Zmorge im Bett", inhalt: [
       { typ: "gutschein", titel: "Guetschii", text: "Am erste Morge, wo mir wieder zäme verwached (usgschlafe und beidi freii hend), bring ich dir Zmorge is Bett. Mit \"Australie-Bialetti-Kaffi\".", hinweis: "", abschluss: "Gnüss din Tag hüt 😘" } ] },
