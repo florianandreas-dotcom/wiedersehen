@@ -52,7 +52,13 @@ const TUERCHEN = {
   1: { titel: "Es neus Kapitel", inhalt: [
       { typ: "brief", text: "[VORSCHLAG, BITTE ERSETZE]\n\nLiebi Almira,\n\nde Dezember isch fascht dure, aber 28 Täg müemer no warte. Drum gits ab hüt jede Tag es neus Türli. Und s letschte gaht genau a dem Tag uf, wo mir eus wiederseh." } ] },
 
-  // 2: { titel: "...", inhalt: [ ... ] },
+  2: { titel: "Zmorge im Bett", inhalt: [
+      { typ: "gutschein", titel: "Guetschii", text: "Am erste Morge, wo mir wieder zäme verwached (usgschlafe und beidi freii hend), bring ich dir Zmorge is Bett. Mit \"Australie-Bialetti-Kaffi\".", hinweis: "", abschluss: "Gnüss din Tag hüt 😘" } ] },
+
+  5: { titel: "E langi Massage", inhalt: [
+      { typ: "gutschein", titel: "Guetschii", text: "Ohni Ziitlimit. Nackt.", hinweis: "Ihlösbar, sobald mir eus wieder gsehnd." } ] },
+
+  // 3: { titel: "...", inhalt: [ ... ] },
   // ...
   // 29: { titel: "Hüt isch es so wiit", inhalt: [ ... ] },
 };
