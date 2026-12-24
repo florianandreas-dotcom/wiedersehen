@@ -55,7 +55,7 @@ const TUERCHEN = {
       { typ: "foto", src: "assets/photos/tuerli1_pulli_b.jpg", text: "", drehung: 2 } ] },
 
   3: { titel: "Zmorge im Bett", inhalt: [
-      { typ: "gutschein", titel: "Guetschii", text: "Am erste Morge, wo mir wieder zäme verwached (usgschlafe und beidi freii hend), bring ich dir Zmorge is Bett. Mit \"Australie-Bialetti-Kaffi\".", hinweis: "", abschluss: "Gnüss din Tag hüt 😘" } ] },
+      { typ: "gutschein", titel: "Guetschii", text: "Am erste Morge, wo mir wieder zäme verwached (usgschlafe und beidi freii hend (vlt. chli verkateret)), bring ich dir en Zmorge vom MALOU'S is Bett. Ich gahns go hole! Inkl. \"Australie-Bialetti-Kaffi\".", hinweis: "", abschluss: "Gnüss din Tag hüt 😘" } ] },
 
   4: { titel: "Wo isch das gsi?", inhalt: [
       { typ: "zoomraetsel", src: "assets/photos/tuerli4.jpg", fokus: [63, 65],
