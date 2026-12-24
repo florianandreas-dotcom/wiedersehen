@@ -51,7 +51,8 @@ const TUERCHEN = {
   // ---- BIISPIEL: ersetze oder lösche ----
   1: { titel: "Han soo Freud!!", inhalt: [
       { typ: "brief", text: "Lueg wie geil de Pulli isch Schatz!! Wow han ich freud, wükii soo soo toll ❤️ Danke!\n\nHoffe hesch e gueti Schicht ghaa gester, namal frohii frohii Wiehnachte. I love youu du tolli und wünsch der en wunderschöne Tag ❤️" },
-      { typ: "galerie", fotos: [ { src: "assets/photos/tuerli1_pulli_a.jpg", text: "" }, { src: "assets/photos/tuerli1_pulli_b.jpg", text: "" } ] } ] },
+      { typ: "foto", src: "assets/photos/tuerli1_pulli_a.jpg", text: "", drehung: -2 },
+      { typ: "foto", src: "assets/photos/tuerli1_pulli_b.jpg", text: "", drehung: 2 } ] },
 
   3: { titel: "Zmorge im Bett", inhalt: [
       { typ: "gutschein", titel: "Guetschii", text: "Am erste Morge, wo mir wieder zäme verwached (usgschlafe und beidi freii hend), bring ich dir Zmorge is Bett. Mit \"Australie-Bialetti-Kaffi\".", hinweis: "", abschluss: "Gnüss din Tag hüt 😘" } ] },
