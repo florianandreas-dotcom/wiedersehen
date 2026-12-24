@@ -66,6 +66,10 @@ const TUERCHEN = {
       { typ: "gutschein", titel: "Guetschii", text: "Ohni Ziitlimit. Nackt.", hinweis: "Ihlösbar, sobald mir eus wieder gsehnd." } ] },
 
   // ...
+  6: { titel: "De Flo in chlii", inhalt: [
+      { typ: "brief", text: "Hüt bechunsch es alts Kinderfoti vo mir und mine Gschwüsterti (2004). Sind daa im Oberengadin gsii. Mini Eltere hend gwüsst wie sie eus d Berge liebe lönd.\n\nGnüss din hüttige Tag, I love you ❤️" },
+      { typ: "foto", src: "assets/photos/tuerli1.jpg", text: "Oberengadin, 2004" } ] },
+
   7: { titel: "Hüt vor 1 Jahr", inhalt: [
       { typ: "brief", text: "Hüt vor 1 Jahr hend mir eus kenne glernt. Ich stosse hüt ufs Kurhuus ahh und sege am Marco danke 😅.\nDanke das mir 1 Jahr später so e glücklichi Beziehig därfed füehre ❤️\n\nIch wünsch der ganz vill Chraft für die hüttigi Schicht, mir rocked de Abig zeme.\nWenn bi dir Mitternacht isch bin ich im Service Meeting zum mis Team über de Abig z instruiere. Viellicht findemer aber churz Ziit für en Face Time ahruef?\n\nI love youu" } ] },
 
