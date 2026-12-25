@@ -912,3 +912,12 @@ function slAct(t) {
 }
 new MutationObserver(() => slInit($("#mBody"))).observe($("#mBody"), { childList: true });
 $("#mBody").addEventListener("click", (e) => { const t = e.target.closest('[data-z="sl"]'); if (t) { e.stopImmediatePropagation(); slAct(t); } }, true);
+
+// {typ:"sonnenblumen"} – es Feld voll Sunneblueme, sunscht nüt
+R.sonnenblumen = () => {
+  const n = 35;
+  return `<div class="sbfeld" aria-hidden="true">${Array.from({ length: n }, (_, i) => {
+    const gr = Math.round(50 + prnd(i, 3) * 60), x = Math.round((i % 5) * 19 - 4 + prnd(i, 5) * 10), y = Math.round(Math.floor(i / 5) * 15 - 4 + prnd(i, 9) * 8);
+    return `<span class="sbb" style="--g:${gr}px;left:${x}%;top:${y}%;--v:${(i * 0.06).toFixed(2)}s;--w:${(3 + prnd(i, 2) * 3).toFixed(1)}s;--r:${Math.round(prnd(i, 4) * 60 - 30)}deg"></span>`;
+  }).join("")}<span class="sbb sbb-gross" style="--g:150px;left:calc(50% - 75px);top:calc(50% - 75px);--v:1.6s;--w:5s;--r:0deg"></span></div>`;
+};

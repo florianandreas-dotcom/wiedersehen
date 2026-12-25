@@ -912,3 +912,10 @@ mask:radial-gradient(circle 13px at 0 50%,#0000 97%,#000) left/51% 100% no-repea
 .sl-punkte{display:flex;justify-content:center;gap:7px;margin-top:.7rem}
 .sl-punkt{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#e3d1a6;cursor:pointer}
 .sl-punkt.an{background:#c98a12;transform:scale(1.25)}
+/* Sunneblueme-Feld */
+.sbfeld{position:relative;height:min(78vh,520px);margin:0 -10px;overflow:hidden;border-radius:12px;background:radial-gradient(ellipse at 50% 30%,#fff6d4 0,#fdf1c6 55%,#f3dc92 100%)}
+.sbb{position:absolute;width:var(--g);height:var(--g);background:var(--sun) center/contain no-repeat;transform:scale(0) rotate(var(--r));animation:sbAuf .9s cubic-bezier(.3,1.5,.5,1) var(--v) forwards,sbWieg var(--w) ease-in-out calc(var(--v) + .9s) infinite}
+.sbb-gross{z-index:2;filter:drop-shadow(0 6px 14px rgba(120,80,0,.3))}
+@keyframes sbAuf{to{transform:scale(1) rotate(var(--r))}}
+@keyframes sbWieg{0%,100%{transform:scale(1) rotate(var(--r))}50%{transform:scale(1.06) rotate(calc(var(--r) + 8deg))}}
+@media(prefers-reduced-motion:reduce){.sbb{transform:scale(1) rotate(var(--r))}}

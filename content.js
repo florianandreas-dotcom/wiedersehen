@@ -84,5 +84,8 @@ const TUERCHEN = {
   7: { titel: "Hüt vor 1 Jahr", inhalt: [
       { typ: "brief", text: "Hüt vor 1 Jahr hend mir eus kenne glernt. Ich stosse hüt ufs Kurhuus ahh und sege am Marco danke 😅.\nDanke das mir 1 Jahr später so e glücklichi Beziehig därfed füehre ❤️\n\nIch wünsch der ganz vill Chraft für die hüttigi Schicht, mir rocked de Abig zeme.\nWenn bi dir Mitternacht isch bin ich im Service Meeting zum mis Team über de Abig z instruiere. Viellicht findemer aber churz Ziit für en Face Time ahruef?\n\nI love youu" } ] },
 
+  8: { titel: "Überraschig", inhalt: [
+      { typ: "sonnenblumen" } ] },
+
   // 29: { titel: "Hüt isch es so wiit", inhalt: [ ... ] },
 };
