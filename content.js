@@ -58,6 +58,7 @@ const TUERCHEN = {
       { typ: "brief", text: "My  Love\n\nGern teil ich mit dir par Ihdrück vo eusere Wiehnachte gester. Wow het d Amelia freud ah dem Stofftier vo mir ghaa shiiit haha. Het mer d Silja en ultra guete Tip für es Gschänk geh 😄\nNatürlich isch au gsunge worde, isch tradition bi eus.\nReady für de letzti Wiehnachtstag hüt?\nI love youu" },
       { typ: "slideshow", folien: [
         { src: "assets/photos/tuerli2_1.jpg" },
+        { src: "assets/photos/tuerli2_1b.jpg" },
         { src: "assets/photos/tuerli2_2.jpg" },
         { src: "assets/photos/tuerli2_3.jpg" },
         { src: "assets/photos/tuerli2_4.jpg" },
