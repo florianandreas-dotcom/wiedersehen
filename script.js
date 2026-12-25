@@ -888,3 +888,27 @@ $("#mBody").addEventListener("click", (e) => {
   const w = t.closest("[data-b]"), b = cur.inhalt[w.dataset.b];
   if (t.dataset.z === "sn") snAct(w, t); else zoomAct(w, b, t);
 });
+
+// {typ:"slideshow", folien:[{src:"assets/photos/x.jpg", text:"optional"}, {video:"assets/videos/x.mp4", poster:"optional.jpg", text:"optional"}]}
+R.slideshow = (b) => {
+  const f = b.folien || [];
+  return `<div class="slides" data-slides><div class="sl-track">${f.map((x, i) => `<figure class="sl-folie">${x.video ? `<video controls playsinline preload="${i === 0 ? "metadata" : "none"}" ${x.poster ? `poster="${esc(x.poster)}"` : ""} src="${esc(x.video)}"></video>` : `<img src="${esc(x.src)}" alt="${esc(x.text || "")}" loading="${i < 2 ? "eager" : "lazy"}" ${miss}>`}${x.text ? `<figcaption>${esc(x.text)}</figcaption>` : ""}</figure>`).join("")}</div>${f.length > 1 ? `<button type="button" class="sl-pfeil sl-zrugg" data-z="sl" data-d="-1" aria-label="Zrugg" hidden>‹</button><button type="button" class="sl-pfeil sl-vor" data-z="sl" data-d="1" aria-label="Wiiter">›</button><div class="sl-punkte">${f.map((_, i) => `<button type="button" class="sl-punkt${i === 0 ? " an" : ""}" data-z="sl" data-i="${i}" aria-label="Bild ${i + 1}"></button>`).join("")}</div>` : ""}</div>`;
+};
+function slInit(root) {
+  root.querySelectorAll("[data-slides]").forEach((s) => {
+    const tr = $(".sl-track", s), n = tr.children.length;
+    let t; tr.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => {
+      const i = Math.round(tr.scrollLeft / tr.clientWidth);
+      s.querySelectorAll(".sl-punkt").forEach((p, k) => p.classList.toggle("an", k === i));
+      const z = $(".sl-zrugg", s), v = $(".sl-vor", s); if (z) z.hidden = i === 0; if (v) v.hidden = i === n - 1;
+      [...tr.querySelectorAll("video")].forEach((vid) => { if (vid.closest(".sl-folie") !== tr.children[i]) vid.pause(); });
+    }, 80); }, { passive: true });
+  });
+}
+function slAct(t) {
+  const s = t.closest("[data-slides]"), tr = $(".sl-track", s);
+  const i = t.dataset.i != null ? +t.dataset.i : Math.round(tr.scrollLeft / tr.clientWidth) + +t.dataset.d;
+  tr.scrollTo({ left: i * tr.clientWidth, behavior: "smooth" });
+}
+new MutationObserver(() => slInit($("#mBody"))).observe($("#mBody"), { childList: true });
+$("#mBody").addEventListener("click", (e) => { const t = e.target.closest('[data-z="sl"]'); if (t) { e.stopImmediatePropagation(); slAct(t); } }, true);

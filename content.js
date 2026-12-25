@@ -54,6 +54,16 @@ const TUERCHEN = {
       { typ: "foto", src: "assets/photos/tuerli1_pulli_a.jpg", text: "", drehung: -2 },
       { typ: "foto", src: "assets/photos/tuerli1_pulli_b.jpg", text: "", drehung: 2 } ] },
 
+  2: { titel: "Mini Wiehnachtsfiir", inhalt: [
+      { typ: "brief", text: "My  Love\n\nGern teil ich mit dir par Ihdrück vo eusere Wiehnachte gester. Wow het d Amelia freud ah dem Stofftier vo mir ghaa shiiit haha. Het mer d Silja en ultra guete Tip für es Gschänk geh 😄\nNatürlich isch au gsunge worde, isch tradition bi eus.\nReady für de letzti Wiehnachtstag hüt?\nI love youu" },
+      { typ: "slideshow", folien: [
+        { src: "assets/photos/tuerli2_1.jpg" },
+        { src: "assets/photos/tuerli2_2.jpg" },
+        { src: "assets/photos/tuerli2_3.jpg" },
+        { src: "assets/photos/tuerli2_4.jpg" },
+        { video: "assets/videos/tuerli2_b.mp4", poster: "assets/videos/tuerli2_b_poster.jpg" },
+        { video: "assets/videos/tuerli2_a.mp4", poster: "assets/videos/tuerli2_a_poster.jpg" } ] } ] },
+
   3: { titel: "Zmorge im Bett", inhalt: [
       { typ: "gutschein", titel: "Guetschii", text: "Am erste Morge, wo mir wieder zäme verwached (usgschlafe und beidi freii hend (vlt. chli verkateret)), bring ich dir en Zmorge vom MALOU'S is Bett. Ich gahns go hole! Inkl. \"Australie-Bialetti-Kaffi\".", hinweis: "", abschluss: "Gnüss din Tag hüt 😘" } ] },
 
