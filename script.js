@@ -886,7 +886,7 @@ function snAct(w, t) {
 $("#mBody").addEventListener("click", (e) => {
   const t = e.target.closest("[data-z]"); if (!t) return;
   const w = t.closest("[data-b]"), b = cur.inhalt[w.dataset.b];
-  if (t.dataset.z === "sn") snAct(w, t); else zoomAct(w, b, t);
+  if (t.dataset.z === "sn") snAct(w, t); else if (t.dataset.z.startsWith("qs")) qsAct(w, b, t); else zoomAct(w, b, t);
 });
 
 // {typ:"slideshow", folien:[{src:"assets/photos/x.jpg", text:"optional"}, {video:"assets/videos/x.mp4", poster:"optional.jpg", text:"optional"}]}
@@ -921,3 +921,67 @@ R.sonnenblumen = () => {
     return `<span class="sbb" style="--g:${gr}px;left:${x}%;top:${y}%;--v:${(i * 0.06).toFixed(2)}s;--w:${(3 + prnd(i, 2) * 3).toFixed(1)}s;--r:${Math.round(prnd(i, 4) * 60 - 30)}deg"></span>`;
   }).join("")}<span class="sbb sbb-gross" style="--g:150px;left:calc(50% - 75px);top:calc(50% - 75px);--v:1.6s;--w:5s;--r:0deg"></span></div>`;
 };
+
+
+// {typ:"quizshow", titel, intro, stufen:["1 Kuss",...15], sicher:[4,9] (Index), fragen:[{frage, antworten:[richtig, falsch, falsch, falsch]}], gewonnen, verloren, nomal}
+R.quizshow = (b) => `<div class="qs" data-i="0"><div class="qs-buehne"><p class="qs-logo">${esc(b.titel || "Quiz")}</p>${b.intro ? `<p class="qs-intro">${nl(b.intro)}</p>` : ""}<div class="qs-leiter">${(b.stufen || []).map((x, i) => `<span class="qs-st${(b.sicher || []).includes(i) ? " sicher" : ""}" title="${esc(x)}"></span>`).join("")}</div><p class="qs-um"></p><div class="qs-joker"><button type="button" class="qs-j" data-z="qs-5050">50:50</button><button type="button" class="qs-j" data-z="qs-pub" aria-label="Publikumsjoker"><span class="qs-pub-ico">👥</span></button></div><div class="qs-frage"></div><div class="qs-antw"></div><div class="qs-pubbox" hidden></div><p class="qs-fb" aria-live="polite"></p><button type="button" class="qs-weiter" data-z="qs-weiter" hidden>Nächsti Frag</button><button type="button" class="qs-weiter" data-z="qs-nomal" hidden>${esc(b.nomal || "Nomal probiere")}</button></div></div>`;
+const QSL = "ABCD";
+function qsFrage(w, b) {
+  const q = $(".qs", w), i = +q.dataset.i, f = b.fragen[i];
+  q._ord = shuffle([0, 1, 2, 3]); q._busy = false;
+  $(".qs-frage", q).innerHTML = `<span class="qs-nr">Frag ${i + 1} vo ${b.fragen.length}</span>${esc(f.frage)}`;
+  $(".qs-antw", q).innerHTML = q._ord.map((k, j) => `<button type="button" class="qs-a" data-z="qs-a" data-k="${k}"><b>${QSL[j]}:</b> ${esc(f.antworten[k])}</button>`).join("");
+  $(".qs-um", q).innerHTML = `Es gaht um <b>${esc(b.stufen[i])}</b>`;
+  q.querySelectorAll(".qs-st").forEach((x, k) => { x.classList.toggle("ok", k < i); x.classList.toggle("jetzt", k === i); });
+  $(".qs-pubbox", q).hidden = true; $(".qs-fb", q).textContent = ""; $(".qs-fb", q).className = "qs-fb";
+  q.querySelectorAll(".qs-weiter").forEach((x) => { x.hidden = true; });
+}
+function qsStart(w, b) {
+  const q = $(".qs", w); q.dataset.i = "0";
+  q.querySelectorAll(".qs-j").forEach((x) => { x.disabled = false; x.classList.remove("weg"); });
+  q.classList.remove("fertig"); qsFrage(w, b);
+}
+function qsAct(w, b, t) {
+  const q = $(".qs", w), i = +q.dataset.i, f = b.fragen[i], z = t.dataset.z, fb = $(".qs-fb", q);
+  if (z === "qs-nomal") return qsStart(w, b);
+  if (z === "qs-weiter") { q.dataset.i = i + 1; return qsFrage(w, b); }
+  if (q._busy || t.disabled) return;
+  if (z === "qs-5050") {
+    t.disabled = true; t.classList.add("weg");
+    const falsch = shuffle([...q.querySelectorAll(".qs-a")].filter((x) => x.dataset.k !== "0" && !x.classList.contains("aus"))).slice(0, 2);
+    falsch.forEach((x) => { x.classList.add("aus"); x.disabled = true; });
+    return;
+  }
+  if (z === "qs-pub") {
+    t.disabled = true; t.classList.add("weg");
+    const da = [...q.querySelectorAll(".qs-a")].filter((x) => !x.classList.contains("aus"));
+    const r = Math.round(48 + Math.random() * 25), andere = da.filter((x) => x.dataset.k !== "0");
+    const gw = andere.map(() => 0.2 + Math.random()), sum = gw.reduce((a, c) => a + c, 0);
+    const p = da.map((x) => x.dataset.k === "0" ? r : 0);
+    let rest = 100 - r; andere.forEach((x, k) => { const v = k === andere.length - 1 ? rest : Math.round((100 - r) * gw[k] / sum); p[da.indexOf(x)] = v; rest -= v; });
+    const box = $(".qs-pubbox", q); box.hidden = false;
+    box.innerHTML = [...q.querySelectorAll(".qs-a")].map((x, j) => { const k = da.indexOf(x), v = k >= 0 ? p[k] : 0; return `<div class="qs-bal"><span class="qs-bar" style="--h:${v}%"></span><small>${v}%</small><b>${QSL[j]}</b></div>`; }).join("");
+    return;
+  }
+  if (z === "qs-a") {
+    q._busy = true; t.classList.add("gewaehlt");
+    q.querySelectorAll(".qs-a").forEach((x) => { x.disabled = true; });
+    $(".qs-pubbox", q).hidden = true;
+    setTimeout(() => {
+      const ok = t.dataset.k === "0";
+      q.querySelector('.qs-a[data-k="0"]').classList.add("richtig");
+      if (ok) {
+        $(".qs-st:nth-child(" + (i + 1) + ")", q).classList.add("ok");
+        if (i === b.fragen.length - 1) {
+          q.classList.add("fertig"); q.querySelectorAll(".qs-st").forEach((x) => { x.classList.remove("jetzt"); x.classList.add("ok"); }); fb.className = "qs-fb ok gross"; fb.textContent = b.gewonnen || "Gwonne!";
+        } else { fb.className = "qs-fb ok"; fb.textContent = `Richtig! ${b.stufen[i]} gsicheret.`; $('[data-z="qs-weiter"]', q).hidden = false; }
+      } else {
+        t.classList.add("falsch");
+        const s = (b.sicher || []).filter((k) => k < i).pop();
+        fb.className = "qs-fb no"; fb.textContent = (b.verloren || "Leider falsch.") + (s != null ? ` Du nimmsch ${b.stufen[s]} mit.` : "");
+        $('[data-z="qs-nomal"]', q).hidden = false;
+      }
+    }, 1400);
+  }
+}
+new MutationObserver(() => { document.querySelectorAll("#mBody .qs").forEach((q) => { if (!q._init) { q._init = true; const w = q.closest("[data-b]"); qsStart(w, cur.inhalt[w.dataset.b]); } }); }).observe($("#mBody"), { childList: true });

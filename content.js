@@ -141,6 +141,27 @@ const TUERCHEN = {
         { frage: "Wer isch de besser Planer vo de Reise?", antwort: "Flo" },
         { frage: "Wer vermisst de ander grad meh? 😏", antwort: "Flo" } ] } ] },
 
+  14: { titel: "Backpacker-Quiz", inhalt: [
+    { typ: "quizshow", titel: "Um e Million Küss", intro: "15 Frage über Thailand, Malaysia, Kambodscha und Laos. Du hesch zwei Joker.",
+      stufen: ["1 Kuss", "2 Küss", "5 Küss", "10 Küss", "20 Küss", "50 Küss", "100 Küss", "200 Küss", "500 Küss", "1000 Küss", "2000 Küss", "5000 Küss", "10'000 Küss", "50'000 Küss", "1 Million Küss"], sicher: [4, 9],
+      gewonnen: "1 Million Küss! Ihlösbar ab em 22. Januar ❤️", verloren: "Leider falsch.", nomal: "Nomal probiere",
+      fragen: [
+        { frage: "Was isch d Hauptstadt vo Thailand?", antworten: ["Bangkok", "Chiang Mai", "Phuket", "Pattaya"] },
+        { frage: "Welli Währig het Malaysia?", antworten: ["Ringgit", "Baht", "Riel", "Kip"] },
+        { frage: "Wie heisst de berühmti Tempel in Kambodscha?", antworten: ["Angkor Wat", "Wat Pho", "Borobudur", "Bagan"] },
+        { frage: "Welle grossi Fluss fliesst dur Laos?", antworten: ["Mekong", "Chao Phraya", "Irrawaddy", "Jangtse"] },
+        { frage: "Was isch d Hauptstadt vo Laos?", antworten: ["Vientiane", "Luang Prabang", "Vang Vieng", "Pakse"] },
+        { frage: "Wie heisst d Währig vo Kambodscha?", antworten: ["Riel", "Kip", "Dong", "Ringgit"] },
+        { frage: "Wie heissed die berühmte Zwillingstürm in Kuala Lumpur?", antworten: ["Petronas Towers", "Marina Bay Towers", "Sky Towers", "Lotus Towers"] },
+        { frage: "Was seit en Maa in Thailand für «Danke»?", antworten: ["Khop khun khrap", "Sawasdee khrap", "Mai pen rai", "Sabai sabai"] },
+        { frage: "Wels vo dene Länder het kei Meer?", antworten: ["Laos", "Kambodscha", "Thailand", "Malaysia"] },
+        { frage: "Was bedütet «Sabaidee» in Laos?", antworten: ["Hallo", "Danke", "Prost", "En Guete"] },
+        { frage: "Welles Tier isch s Nationaltier vo Thailand?", antworten: ["Elefant", "Tiger", "Wasserbüffel", "Gibbon"] },
+        { frage: "Wie heisst de grösst Süesswassersee vo Südostasie, in Kambodscha?", antworten: ["Tonle Sap", "Inle-See", "Toba-See", "Songkhla-See"] },
+        { frage: "Zu welem Nationalpark isch Kuala Tahan s Tor?", antworten: ["Taman Negara", "Khao Sok", "Kinabalu", "Bokor"] },
+        { frage: "Wie heisst d Region mit de «4000 Insle» im Süde vo Laos?", antworten: ["Si Phan Don", "Koh Rong", "Langkawi", "Ko Phi Phi"] },
+        { frage: "Wie heisst de höchst Berg vo Malaysia?", antworten: ["Kinabalu", "Doi Inthanon", "Phou Bia", "Phnom Aural"] } ] } ] },
+
   17: { titel: "Namal öper wo ah dich denkt", inhalt: [
       { typ: "brief", text: "Ich will de Miguel au kenne lerne!!\nLove you" },
       { typ: "video", src: "assets/videos/tuerli17.mp4", poster: "assets/videos/tuerli17_poster.jpg" } ] },
