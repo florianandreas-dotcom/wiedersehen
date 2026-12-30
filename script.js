@@ -157,7 +157,7 @@ function countUp(root) {
 }
 const prnd = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
 const mix = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
-const duoFrage = (b, i) => `<p class="duo-z">Frag ${i + 1} vo ${b.fragen.length}</p><p class="duo-f">${esc(b.fragen[i].frage)}</p><div class="duo-opts">${b.namen.map((n) => `<button type="button" class="duo-opt" data-act="duo-pick" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div><p class="duo-res" aria-live="polite"></p><p class="duo-leg" hidden>${esc(b.legende || "")}</p><button type="button" class="duo-next" data-act="duo-next" hidden>${esc(i === b.fragen.length - 1 ? (b.ende || "Zur Uswertig") : (b.weiter || "Wiiter"))}</button>`;
+const duoFrage = (b, i) => `<p class="duo-z">Frag ${i + 1} vo ${b.fragen.length}</p><p class="duo-f">${esc(b.fragen[i].frage)}</p><div class="duo-opts">${(b.fragen[i].namen || b.namen).map((n) => `<button type="button" class="duo-opt" data-act="duo-pick" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div><p class="duo-res" aria-live="polite"></p><p class="duo-leg" hidden>${esc(b.legende || "")}</p><button type="button" class="duo-next" data-act="duo-next" hidden>${esc(i === b.fragen.length - 1 ? (b.ende || "Zur Uswertig") : (b.weiter || "Wiiter"))}</button>`;
 const duoAuswertung = (b, antw) => {
   const n = b.fragen.length, g = b.fragen.filter((f, i) => antw[i] === f.antwort).length;
   const st = [...b.auswertung.stufen].sort((x, y) => y.ab - x.ab).find((x) => g >= x.ab);
@@ -511,7 +511,7 @@ $("#mBody").addEventListener("click", (e) => {
     const f = b.fragen[g._i], gleich = btn.dataset.n === f.antwort;
     g._a[g._i] = btn.dataset.n;
     box.querySelectorAll(".duo-opt").forEach((x) => { x.disabled = true; if (x.dataset.n === f.antwort) x.classList.add("flo"); if (x === btn) x.classList.add("gewaehlt"); });
-    const rs = $(".duo-res", box); rs.textContent = gleich ? b.gleich : b.nichtgleich; rs.className = "duo-res" + (gleich ? "" : " no");
+    const rs = $(".duo-res", box); rs.textContent = gleich ? (f.gleich || b.gleich) : (f.nichtgleich || b.nichtgleich); rs.className = "duo-res" + (gleich ? "" : " no");
     $(".duo-leg", box).hidden = false; $(".duo-next", box).hidden = false;
   } else if (a === "duo-next") {
     const g = btn.closest(".duo"), box = $(".duo-box", g); g._i = (g._i || 0) + 1;

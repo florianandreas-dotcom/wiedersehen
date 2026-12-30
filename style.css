@@ -919,3 +919,4 @@ mask:radial-gradient(circle 13px at 0 50%,#0000 97%,#000) left/51% 100% no-repea
 @keyframes sbAuf{to{transform:scale(1) rotate(var(--r))}}
 @keyframes sbWieg{0%,100%{transform:scale(1) rotate(var(--r))}50%{transform:scale(1.06) rotate(calc(var(--r) + 8deg))}}
 @media(prefers-reduced-motion:reduce){.sbb{transform:scale(1) rotate(var(--r))}}
+.duo-opts .duo-opt:nth-child(3):last-child{grid-column:1/-1}

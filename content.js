@@ -113,6 +113,34 @@ const TUERCHEN = {
           "Es Wuchenend ine Stadt wo mir beidi no nie gsii sind, mit em Nacht-Zug",
           "Es Fotibuech vo eusem erste Jahr zäme gstalte" ] } ] },
 
+  13: { titel: "Du oder ich?", reset: true, inhalt: [
+    { typ: "duoder", intro: "Wer vo eus beidne isch eigentlich…? Ich han mini Antworte scho gä. Bisch du gliicher Meinig?",
+      namen: ["Flo", "Almira"], weiter: "Wiiter", ende: "Zur Uswertig", gleich: "Gliichi Meinig ✓", nichtgleich: "Nöd ganz gliich ✗", legende: "♥ = mini Antwort",
+      auswertung: { titel: "Dini Uswertig", listenTitel: "Da sind mir nöd gliicher Meinig:", stufen: [
+        { ab: 16, text: "Wahnsinn, mir ticked fast gliich. ♥" },
+        { ab: 11, text: "Mir kenned eus guet, und de Rest isch Spass" },
+        { ab: 6, text: "Mir hend no ordentlich z entdecke anenand. Zum Glück bliibt gnueg Ziit." },
+        { ab: 0, text: "Mir send wohl zwei ganz unterschiedlichi Mänsche, drum passed mir so guet zäme." } ] },
+      fragen: [
+        { frage: "Wer verschlaft öfter?", antwort: "Flo" },
+        { frage: "Wer bruucht länger im Bad?", antwort: "Almira" },
+        { frage: "Wer wird schneller seekrank oder reisekrank?", antwort: "Almira" },
+        { frage: "Wer isch de grösser Schoggi-Fan?", antwort: "Almira" },
+        { frage: "Wer singt lüter unter de Dusche?", antwort: "Flo" },
+        { frage: "Wer git meh Geld für Gschänk us?", antwort: "Almira" },
+        { frage: "Wer cha schlechter verlüüre?", antwort: "Beidi", namen: ["Flo", "Almira", "Beidi"], gleich: "Mir chönd beidi super verlüüre 😄" },
+        { frage: "Wer isch de grösser Romantiker?", antwort: "Flo" },
+        { frage: "Wer will zerscht hei vo de Party?", antwort: "Almira" },
+        { frage: "Wer isch de besser Tänzer?", antwort: "Almira" },
+        { frage: "Wer isch de grösser Kafi-Junkie?", antwort: "Almira" },
+        { frage: "Wer het meh Bildschirm-Ziit?", antwort: "Flo" },
+        { frage: "Wer cha besser es Gheimnis bhalte?", antwort: "Flo" },
+        { frage: "Wer isch ehnder im Pyjama am Abig?", antwort: "Almira" },
+        { frage: "Wer schickt meh Herzli-Emojis?", antwort: "Flo" },
+        { frage: "Wer würd ehnder en Bungee-Jump mache?", antwort: "Flo" },
+        { frage: "Wer isch de besser Planer vo de Reise?", antwort: "Flo" },
+        { frage: "Wer vermisst de ander grad meh? 😏", antwort: "Flo" } ] } ] },
+
   17: { titel: "Namal öper wo ah dich denkt", inhalt: [
       { typ: "brief", text: "Ich will de Miguel au kenne lerne!!\nLove you" },
       { typ: "video", src: "assets/videos/tuerli17.mp4", poster: "assets/videos/tuerli17_poster.jpg" } ] },
