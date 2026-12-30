@@ -91,5 +91,9 @@ const TUERCHEN = {
       { typ: "brief", text: "Da denkt no öper anderst ah dich!\nGnüss din Tag, I love you ❤️" },
       { typ: "video", src: "assets/videos/tuerli9.mp4", poster: "assets/videos/tuerli9_poster.jpg" } ] },
 
+  17: { titel: "Namal öper wo ah dich denkt", inhalt: [
+      { typ: "brief", text: "Ich will de Miguel au kenne lerne!!\nLove you" },
+      { typ: "video", src: "assets/videos/tuerli17.mp4", poster: "assets/videos/tuerli17_poster.jpg" } ] },
+
   // 29: { titel: "Hüt isch es so wiit", inhalt: [ ... ] },
 };
