@@ -94,6 +94,10 @@ const TUERCHEN = {
   10: { titel: "Sunset-Challenge", inhalt: [
       { typ: "brief", text: "Da mir beidi Sunneuntergäng soo fest liebed isch dini Challenge für hüt mir es Foti vome Australische Sunneuntergang z schicke. Wennd hüt wieder 37h am Stuck am schaffe bisch nöd so schlimm, schicksch mer es Foti wennd dezue chunsch.\nI love you" } ] },
 
+  11: { titel: "Öpis fehlt", inhalt: [
+      { typ: "brief", text: "Nöd nur du fehlsch i de Lenzerheid, sondern au öpis anders wichtigs. Immer wenni da dra verbii laufe mueni ah dich und alli Erinnerige woni ah dich i de Lenzerheid han denke. Lueg wie truurig de Ihgang usgseht!\nFreuu mi wenn du da bisch und no meh Lebe i mis Lebe und id Lenzerheid mitbringsch.\nLieb dich du tolli Frau!!" },
+      { typ: "foto", src: "assets/photos/tuerli11.jpg", text: "" } ] },
+
   17: { titel: "Namal öper wo ah dich denkt", inhalt: [
       { typ: "brief", text: "Ich will de Miguel au kenne lerne!!\nLove you" },
       { typ: "video", src: "assets/videos/tuerli17.mp4", poster: "assets/videos/tuerli17_poster.jpg" } ] },
