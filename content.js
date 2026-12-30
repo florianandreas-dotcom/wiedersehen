@@ -88,7 +88,7 @@ const TUERCHEN = {
       { typ: "sonnenblumen" } ] },
 
   9: { titel: "Es Prost für dich", inhalt: [
-      { typ: "brief", text: "Lueg mal, wer a dich denkt! 🍻\nDini Fründe hend dir es chlises Grüessli gschickt. Mir vermissed dich alli." },
+      { typ: "brief", text: "Da denkt no öper anderst ah dich!\nGnüss din Tag, I love you ❤️" },
       { typ: "video", src: "assets/videos/tuerli9.mp4", poster: "assets/videos/tuerli9_poster.jpg" } ] },
 
   // 29: { titel: "Hüt isch es so wiit", inhalt: [ ... ] },
