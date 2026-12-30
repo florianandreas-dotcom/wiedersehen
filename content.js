@@ -98,6 +98,21 @@ const TUERCHEN = {
       { typ: "brief", text: "Nöd nur du fehlsch i de Lenzerheid, sondern au öpis anders wichtigs. Immer wenni da dra verbii laufe mueni ah dich und alli Erinnerige woni ah dich i de Lenzerheid han denke. Lueg wie truurig de Ihgang usgseht!\nFreuu mi wenn du da bisch und no meh Lebe i mis Lebe und id Lenzerheid mitbringsch.\nLieb dich du tolli Frau!!" },
       { typ: "foto", src: "assets/photos/tuerli11.jpg", text: "" } ] },
 
+  12: { titel: "12 Wünsch für 2027", reset: true, inhalt: [
+      { typ: "daneglas", intro: "Es Glas voll Sache, wo ich 2027 mit dir erlebe will. Zieh en Zettel nach em andere.", knopf: "Zettel ziehe", zaehler: "zoge", ende: "Und no ganz vill meh ❤️", zettel: [
+          "Zäme ufme Erdbeerifeld go Erdbeeri pflücke - will mir das ja liebed",
+          "Es Wuchenend de Camper vo mine Eltere neh, ohni Plan, eifach losfahre",
+          "En Sunneuntergang ufme Berg mit Picknick und Wii",
+          "Zäme wieder go tauche gah",
+          "En ganze Tag uf de Piste i de Lenzerheid, mit Après-Ski (eventuell offe für d Kueh Bar - segs aber niemertem)",
+          "E neui Reis plane, irgendwo wo mir beidi no nie gsii sind",
+          "Zäme öpis Neus lerne (Klettere, Kochkurs, Male, …?)",
+          "Mal e Nacht unter freiem Himmel schlafe und Stärne zelle. Inkl. Sternschnuppe, versproche!",
+          "Es Konzert oder Festival zäme erlebe",
+          "Ganz vill zäme lache, so wie immer ❤️",
+          "Es Wuchenend ine Stadt wo mir beidi no nie gsii sind, mit em Nacht-Zug",
+          "Es Fotibuech vo eusem erste Jahr zäme gstalte" ] } ] },
+
   17: { titel: "Namal öper wo ah dich denkt", inhalt: [
       { typ: "brief", text: "Ich will de Miguel au kenne lerne!!\nLove you" },
       { typ: "video", src: "assets/videos/tuerli17.mp4", poster: "assets/videos/tuerli17_poster.jpg" } ] },
